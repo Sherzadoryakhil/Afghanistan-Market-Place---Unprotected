@@ -1,0 +1,84 @@
+/* ============ Hero: a bazaar rope with hanging category tags ============ */
+.hero {
+  position: relative;
+  margin-inline: calc(50% - 50vw);       /* full width, even inside the page container */
+  padding: 56px 20px 40px;
+  background-color: var(--hero-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2772%27 height=%2772%27 viewBox=%270 0 72 72%27%3E%3Cg fill=%27none%27 stroke=%27white%27 stroke-opacity=%270.07%27 stroke-width=%271.4%27%3E%3Crect x=%2716%27 y=%2716%27 width=%2740%27 height=%2740%27/%3E%3Crect x=%2716%27 y=%2716%27 width=%2740%27 height=%2740%27 transform=%27rotate%2845 36 36%29%27/%3E%3Ccircle cx=%2736%27 cy=%2736%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E");
+  color: var(--hero-text);
+}
+.hero :focus-visible { outline-color: #fff; }
+
+.hero-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; gap: 32px; align-items: center;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) { .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+.hero-title {
+  margin: 0 0 16px; font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; letter-spacing: -0.015em; font-weight: 700;
+}
+.hero-sub { margin: 0 0 24px; max-width: 34ch; font-size: 1.1rem; color: color-mix(in srgb, var(--hero-text) 82%, transparent); }
+
+.hero-search { display: flex; gap: 8px; max-width: 30rem; margin-bottom: 14px; }
+.hero-search input {
+  flex: 1; min-width: 0; font: inherit; padding: 13px 14px; border: 0; border-radius: var(--radius);
+  background: #fff; color: #121a33;
+}
+.hero-search .button { background: var(--accent); color: var(--accent-text); padding-inline: 22px; }
+.hero-post { color: var(--hero-text); }
+.hero-post a { color: #fff; font-weight: 600; text-underline-offset: 3px; }
+
+/* ---- the rope ---- */
+.hero-tags { position: relative; height: 210px; max-width: 520px; width: 100%; margin-inline: auto; list-style: none; padding: 0; }
+.rope { position: absolute; inset: 0 0 auto 0; height: 40px; width: 100%; pointer-events: none; }
+.rope path { fill: none; stroke: color-mix(in srgb, var(--accent) 80%, #fff); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+.hang-pos { position: absolute; left: var(--x); top: var(--y); width: 118px; margin-left: -59px; }
+
+/* sway (starts from rest, so there is no jump after the drop-in) */
+.hang { transform-origin: 50% 0; padding-top: 18px; position: relative;
+  animation: sway var(--period) ease-in-out calc(var(--i) * 120ms + 900ms) infinite; }
+.hang::before { content: ''; position: absolute; top: 0; left: 50%; width: 2px; height: 20px; margin-left: -1px; background: color-mix(in srgb, var(--accent) 70%, #fff); }
+.hang:hover, .hang:focus-within { animation-play-state: paused; }
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(var(--amp)); }
+  75% { transform: rotate(calc(var(--amp) * -1)); }
+}
+
+.tag {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  min-height: 84px; padding: 22px 12px 12px;
+  text-decoration: none; color: #1a1300; font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; line-height: 1.1;
+  background: var(--accent);
+  clip-path: polygon(0 12px, 12px 0, 100% 0, 100% 100%, 0 100%);
+  animation: tag-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 120ms) both;
+  transition: transform 0.15s;
+}
+.tag:hover, .tag:focus-visible { transform: scale(1.05); }
+.tag-service { background: #5ed6cf; color: #04201e; }
+.tag-hole { position: absolute; top: 8px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--hero-bg); }
+.tag svg { flex: none; }
+.tag-name { overflow-wrap: anywhere; }
+
+@keyframes tag-in {
+  from { opacity: 0; transform: translateY(-26px) rotate(-6deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 899px) {
+  .hero { padding-top: 40px; }
+  .hero-tags { height: 190px; }
+}
+@media (max-width: 520px) {
+  .hang-pos:nth-child(n + 4) { display: none; }
+  .hang-pos { width: 104px; margin-left: -52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hang, .tag, .skeleton { animation: none !important; }
+  html { scroll-behavior: auto; }
+  body { transition: none; }
+}

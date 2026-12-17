@@ -1,0 +1,29 @@
+.admin-nav { display: flex; gap: 16px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.admin-nav a { text-decoration: none; color: var(--muted); }
+.admin-nav a.active { color: var(--primary); font-weight: 700; }
+
+.stat-grid { list-style: none; margin: 16px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; }
+.stat-value { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+
+.admin-filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 16px; }
+.admin-filters input, .admin-filters select {
+  font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text);
+}
+.admin-filters input[type='search'], .admin-filters input[list] { flex: 1; min-width: 160px; }
+.admin-filters input:focus-visible, .admin-filters select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.table th, .table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.table th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.table tr:last-child td { border-bottom: 0; }
+.row-actions { display: inline-flex; gap: 12px; flex-wrap: wrap; }
+.table td .error-text { display: block; }
+
+.mod-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.mod-item { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.mod-main { min-width: 0; }
+.mod-reason, .mod-error { grid-column: 1 / -1; }
+.mod-reason { display: flex; flex-direction: column; gap: 6px; }
+.mod-reason input { font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); }

@@ -1,0 +1,28 @@
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.center { text-align: center; }
+.success { background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary); padding: 10px 12px; border-radius: 8px; }
+
+.contact-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 4px 16px 16px; margin-top: 16px; }
+.contact-box textarea, .reply textarea {
+  font: inherit; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); width: 100%; resize: vertical;
+}
+.contact-box textarea:focus-visible, .reply textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.inbox { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.inbox-item { position: relative; display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; color: inherit; text-decoration: none; }
+.inbox-item:hover, .inbox-item:focus-visible { border-color: var(--primary); }
+.inbox-unread { border-left: 4px solid var(--primary); }
+.inbox-top { display: flex; justify-content: space-between; gap: 12px; }
+.inbox-preview { margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge-count { position: absolute; right: 12px; bottom: 10px; background: var(--primary); color: var(--primary-text); font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+
+.chat { max-width: 680px; margin: 0 auto; }
+.chat-title { margin-bottom: 0; }
+.bubbles { list-style: none; margin: 16px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bubble { align-self: flex-start; max-width: 80%; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; }
+.bubble-mine { align-self: flex-end; background: color-mix(in srgb, var(--primary) 14%, var(--surface)); border-color: var(--primary); }
+.bubble-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble-time { display: block; margin-top: 2px; font-size: 0.72rem; color: var(--muted); }
+.reply { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; position: sticky; bottom: 0; background: var(--bg); padding: 12px 0; }
+.reply .alert { align-self: stretch; margin: 0; }
+.account .form-page { margin-top: 16px; }

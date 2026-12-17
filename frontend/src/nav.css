@@ -1,0 +1,44 @@
+/* Header layout. Every rule starts with .site-header so it wins over index.css
+   no matter which file the browser loads first. */
+.site-header .bar { flex-wrap: nowrap; }
+.site-header .brand { margin-right: auto; min-width: 0; }
+.site-header .brand svg { flex: none; }
+.site-header .brand-text { white-space: nowrap; }
+.site-header .bar-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.site-header .menu-button {
+  display: none; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 50%;
+  background: var(--surface); color: var(--text);
+}
+.site-header .menu-button:hover { border-color: var(--primary); color: var(--primary); }
+
+/* 570px to 899px: brand and toggle on the first row, all links on a second row. */
+@media (min-width: 570px) and (max-width: 899px) {
+  .site-header .bar { flex-wrap: wrap; row-gap: 0; padding-block: 8px 0; }
+  .site-header .bar-actions { order: 2; }
+  .site-header .nav { order: 3; flex-basis: 100%; gap: 20px; padding-bottom: 8px; }
+}
+
+/* Under 570px: links are hidden; the menu button opens them as a panel. */
+@media (max-width: 569px) {
+  .site-header .bar { gap: 8px; }
+  .site-header .brand { font-size: 1rem; gap: 8px; }
+  .site-header .brand-text { overflow: hidden; text-overflow: ellipsis; }
+  .site-header .menu-button { display: inline-flex; }
+
+  .site-header .nav { display: none; }
+  .site-header .nav.nav-open {
+    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0;
+    padding: 8px 20px 16px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.12);
+    max-height: calc(100vh - 60px); overflow-y: auto;
+  }
+  .site-header .nav.nav-open a,
+  .site-header .nav.nav-open .link-button {
+    padding: 12px 0; border-bottom: 1px solid var(--border); text-align: left; font-size: 1rem;
+  }
+  .site-header .nav.nav-open a.active { border-bottom-color: var(--accent); }
+}

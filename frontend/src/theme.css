@@ -1,0 +1,14 @@
+/* Header theme toggle */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 50%;
+  background: var(--surface); color: var(--text);
+}
+.theme-toggle:hover { border-color: var(--primary); color: var(--primary); }
+
+/* Photos should not glare in dark mode. */
+:root[data-theme='dark'] .ad-thumb img, :root[data-theme='dark'] .ad-photo img { filter: brightness(0.92); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .ad-thumb img, :root:not([data-theme='light']) .ad-photo img { filter: brightness(0.92); }
+}

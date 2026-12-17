@@ -1,0 +1,12 @@
+.env
+.env.local
+.env.*.local
+vendor/
+node_modules/
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/public/storage
+frontend/dist/
+security-demo-report.txt
